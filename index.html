@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillCraft - Task Manager To-Do App</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="todo-app">
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="logo">Skill<span>Tasks</span></h1>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </header>
+
+    <!-- Task Counters Dashboard -->
+    <section class="dashboard-counters">
+      <div class="counter-card total">
+        <span class="count-num" id="count-total">0</span>
+        <span class="count-lbl">Total Tasks</span>
+      </div>
+      <div class="counter-card pending">
+        <span class="count-num" id="count-pending">0</span>
+        <span class="count-lbl">Pending</span>
+      </div>
+      <div class="counter-card completed">
+        <span class="count-num" id="count-completed">0</span>
+        <span class="count-lbl">Completed</span>
+      </div>
+    </section>
+
+    <!-- Task Creation Form -->
+    <section class="form-section">
+      <form id="todo-form" class="todo-form">
+        <!-- Hidden input for edit tracking -->
+        <input type="hidden" id="edit-task-id" value="">
+        
+        <div class="form-row">
+          <div class="form-group flex-2">
+            <label for="task-text">Task Description</label>
+            <input type="text" id="task-text" placeholder="What needs to be done?" required>
+          </div>
+          <div class="form-group">
+            <label for="task-category">Category</label>
+            <select id="task-category">
+              <option value="General">General</option>
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Study">Study</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row mt-15">
+          <div class="form-group">
+            <label for="task-date">Due Date</label>
+            <input type="date" id="task-date">
+          </div>
+          <div class="form-group">
+            <label for="task-time">Due Time</label>
+            <input type="time" id="task-time">
+          </div>
+          <div class="form-group btn-group-form">
+            <button type="submit" id="btn-submit-task" class="btn btn-primary btn-block">Add Task</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Search, Filters, and Sorting Actions -->
+    <section class="actions-section">
+      <div class="search-box-wrapper">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="search-input" placeholder="Search tasks...">
+      </div>
+
+      <div class="controls-row">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="pending">Pending</button>
+          <button class="filter-tab" data-filter="completed">Completed</button>
+        </div>
+
+        <div class="sort-wrapper">
+          <label for="sort-select">Sort:</label>
+          <select id="sort-select">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tasks Lists Section -->
+    <main class="tasks-main-lists">
+      <!-- Pending Tasks Section -->
+      <section class="tasks-section" id="section-pending">
+        <h2 class="tasks-section-title">Pending Tasks (<span id="pending-section-count">0</span>)</h2>
+        <div class="tasks-list" id="list-pending">
+          <!-- Pending Task Cards dynamically rendered -->
+          <div class="empty-state">No pending tasks. Great job!</div>
+        </div>
+      </section>
+
+      <!-- Completed Tasks Section -->
+      <section class="tasks-section" id="section-completed">
+        <h2 class="tasks-section-title">Completed Tasks (<span id="completed-section-count">0</span>)</h2>
+        <div class="tasks-list" id="list-completed">
+          <!-- Completed Task Cards dynamically rendered -->
+          <div class="empty-state">No completed tasks yet.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 SkillCraft Intern. LocalStorage Sync Active.</p>
+    </footer>
+  </div>
+
+  <!-- Custom JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>
